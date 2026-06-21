@@ -1,13 +1,44 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="dark"] {
   --bg: #0a0a0f;
   --surface: #111118;
   --border: #1e1e2e;
   --accent: #6366f1;
   --accent2: #a78bfa;
   --text: #e2e8f0;
+  --heading: #f1f5f9;
   --muted: #64748b;
+  --nav-bg: rgba(10, 10, 15, 0.92);
+  --glow-primary: #6366f115;
+  --glow-secondary: #38bdf815;
+  --tag-bg: #6366f115;
+  --tag-border: #6366f133;
+  --tag-color: #a78bfa;
+  --glow-shadow: #6366f122;
+  --cursor-color: #818cf8;
+  --btn-on-accent: #ffffff;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --accent: #6366f1;
+  --accent2: #7c3aed;
+  --text: #334155;
+  --heading: #0f172a;
+  --muted: #64748b;
+  --nav-bg: rgba(248, 250, 252, 0.92);
+  --glow-primary: #6366f120;
+  --glow-secondary: #38bdf820;
+  --tag-bg: #6366f112;
+  --tag-border: #6366f140;
+  --tag-color: #6366f1;
+  --glow-shadow: #6366f118;
+  --cursor-color: #6366f1;
+  --btn-on-accent: #ffffff;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,9 +50,10 @@ body {
   color: var(--text);
   font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
 }
 
-::selection { background: #6366f133; color: #a78bfa; }
+::selection { background: #6366f133; color: var(--accent2); }
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
@@ -38,7 +70,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  transition: border-color 0.3s, transform 0.3s;
+  transition: border-color 0.3s, transform 0.3s, background 0.3s;
 }
 
 .card:hover {
@@ -47,9 +79,9 @@ body {
 }
 
 .tag {
-  background: #6366f115;
-  border: 1px solid #6366f133;
-  color: #a78bfa;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-color);
   font-size: 11px;
   padding: 3px 10px;
   border-radius: 20px;
@@ -66,5 +98,5 @@ body {
 }
 
 .glow {
-  box-shadow: 0 0 40px #6366f122;
+  box-shadow: 0 0 40px var(--glow-shadow);
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Mail, ExternalLink, ChevronDown, Code2, Server, Database, Cloud, Terminal, Smartphone } from "lucide-react";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 const ROLES = ["Senior Software Developer", "Node.js Engineer", "Full Stack Developer", "React & Next.js Dev", "AWS & Cloud Builder"];
 
@@ -23,7 +24,7 @@ function TypeWriter() {
   }, [text, deleting, roleIdx]);
   return (
     <span style={{background:"linear-gradient(135deg,#6366f1,#a78bfa,#38bdf8)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text",fontWeight:600}}>
-      {text}<span style={{animation:"pulse 1s infinite",color:"#818cf8"}}>|</span>
+      {text}<span style={{animation:"pulse 1s infinite",color:"var(--cursor-color)"}}>|</span>
     </span>
   );
 }
@@ -78,65 +79,68 @@ export default function Home() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const card: React.CSSProperties = { background:"#111118", border:"1px solid #1e1e2e", borderRadius:"12px", transition:"border-color 0.3s, transform 0.3s" };
-  const tag: React.CSSProperties = { background:"#6366f115", border:"1px solid #6366f133", color:"#a78bfa", fontSize:"11px", padding:"3px 10px", borderRadius:"20px", fontFamily:"monospace" };
+  const card: React.CSSProperties = { background:"var(--surface)", border:"1px solid var(--border)", borderRadius:"12px", transition:"border-color 0.3s, transform 0.3s, background 0.3s" };
+  const tag: React.CSSProperties = { background:"var(--tag-bg)", border:"1px solid var(--tag-border)", color:"var(--tag-color)", fontSize:"11px", padding:"3px 10px", borderRadius:"20px", fontFamily:"monospace" };
 
   return (
-    <main style={{background:"#0a0a0f",minHeight:"100vh",color:"#e2e8f0",fontFamily:"Inter,system-ui,sans-serif",overflowX:"hidden"}}>
+    <main style={{background:"var(--bg)",minHeight:"100vh",color:"var(--text)",fontFamily:"Inter,system-ui,sans-serif",overflowX:"hidden",transition:"background 0.3s, color 0.3s"}}>
 
       {/* NAV */}
-      <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:100,background:scrolled?"rgba(10,10,15,0.92)":"transparent",backdropFilter:scrolled?"blur(12px)":"none",borderBottom:scrolled?"1px solid #1e1e2e":"1px solid transparent",transition:"all 0.3s",padding:"0 2rem",display:"flex",alignItems:"center",justifyContent:"space-between",height:"60px"}}>
-        <span style={{fontFamily:"monospace",color:"#6366f1",fontWeight:500,fontSize:"15px"}}>sp<span style={{color:"#a78bfa"}}>.dev</span></span>
-        <div style={{display:"flex",gap:"2rem"}}>
-          {["About","Skills","Experience","Projects","Contact"].map(s=>(
-            <a key={s} href={`#${s.toLowerCase()}`} style={{fontSize:"13px",color:"#64748b",textDecoration:"none"}}>{s}</a>
-          ))}
+      <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:100,background:scrolled?"var(--nav-bg)":"transparent",backdropFilter:scrolled?"blur(12px)":"none",borderBottom:scrolled?"1px solid var(--border)":"1px solid transparent",transition:"all 0.3s",padding:"0 2rem",display:"flex",alignItems:"center",justifyContent:"space-between",height:"60px"}}>
+        <span style={{fontFamily:"monospace",color:"var(--accent)",fontWeight:500,fontSize:"15px"}}>sp<span style={{color:"var(--accent2)"}}>.dev</span></span>
+        <div style={{display:"flex",alignItems:"center",gap:"1.5rem"}}>
+          <div style={{display:"flex",gap:"2rem"}} className="nav-links">
+            {["About","Skills","Experience","Projects","Contact"].map(s=>(
+              <a key={s} href={`#${s.toLowerCase()}`} style={{fontSize:"13px",color:"var(--muted)",textDecoration:"none"}}>{s}</a>
+            ))}
+          </div>
+          <ThemeToggle />
         </div>
       </nav>
 
       {/* HERO */}
       <section style={{minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"0 1.5rem",position:"relative",textAlign:"center"}}>
-        <div style={{position:"absolute",top:"20%",left:"15%",width:300,height:300,background:"#6366f115",borderRadius:"50%",filter:"blur(60px)",pointerEvents:"none"}}/>
-        <div style={{position:"absolute",bottom:"20%",right:"15%",width:250,height:250,background:"#38bdf815",borderRadius:"50%",filter:"blur(60px)",pointerEvents:"none"}}/>
+        <div style={{position:"absolute",top:"20%",left:"15%",width:300,height:300,background:"var(--glow-primary)",borderRadius:"50%",filter:"blur(60px)",pointerEvents:"none"}}/>
+        <div style={{position:"absolute",bottom:"20%",right:"15%",width:250,height:250,background:"var(--glow-secondary)",borderRadius:"50%",filter:"blur(60px)",pointerEvents:"none"}}/>
         <div style={{opacity:0,animation:"fadeUp 0.8s 0.2s forwards"}}>
           <p style={{fontFamily:"monospace",fontSize:"13px",color:"#6366f1",marginBottom:"1rem",letterSpacing:"0.1em"}}>{"// hello world"}</p>
-          <h1 style={{fontSize:"clamp(2.5rem,7vw,5rem)",fontWeight:700,lineHeight:1.1,marginBottom:"1rem",color:"#f1f5f9"}}>Sarthak Pandey</h1>
+          <h1 style={{fontSize:"clamp(2.5rem,7vw,5rem)",fontWeight:700,lineHeight:1.1,marginBottom:"1rem",color:"var(--heading)"}}>Sarthak Pandey</h1>
           <div style={{fontSize:"clamp(1.1rem,3vw,1.5rem)",marginBottom:"1.5rem",minHeight:"2rem"}}><TypeWriter/></div>
-          <p style={{maxWidth:520,margin:"0 auto 2.5rem",color:"#64748b",fontSize:"15px",lineHeight:1.7}}>
+          <p style={{maxWidth:520,margin:"0 auto 2.5rem",color:"var(--muted)",fontSize:"15px",lineHeight:1.7}}>
             Building production-grade systems in Jaipur. Node.js, React, AWS — real apps, real scale, real users.
           </p>
           <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
-            <a href="#projects" style={{background:"#6366f1",color:"#fff",padding:"10px 24px",borderRadius:"8px",textDecoration:"none",fontSize:"14px",fontWeight:500}}>View Projects</a>
-            <a href="mailto:sarthakpandey1210@gmail.com" style={{border:"1px solid #1e1e2e",color:"#e2e8f0",padding:"10px 24px",borderRadius:"8px",textDecoration:"none",fontSize:"14px"}}>Hire Me</a>
+            <a href="#projects" style={{background:"var(--accent)",color:"var(--btn-on-accent)",padding:"10px 24px",borderRadius:"8px",textDecoration:"none",fontSize:"14px",fontWeight:500}}>View Projects</a>
+            <a href="mailto:sarthakpandey1210@gmail.com" style={{border:"1px solid var(--border)",color:"var(--text)",padding:"10px 24px",borderRadius:"8px",textDecoration:"none",fontSize:"14px"}}>Hire Me</a>
           </div>
           <div style={{display:"flex",gap:"1rem",justifyContent:"center",marginTop:"2rem"}}>
             {[["https://github.com/Sarthakpandey13","G"],["https://www.linkedin.com/in/sarthak-pandey-a1721717a/","in"],["mailto:sarthakpandey1210@gmail.com","@"]].map(([href,label])=>(
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" style={{width:40,height:40,borderRadius:"50%",border:"1px solid #1e1e2e",display:"flex",alignItems:"center",justifyContent:"center",color:"#64748b",textDecoration:"none",fontSize:"13px",fontWeight:600}}>{label}</a>
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" style={{width:40,height:40,borderRadius:"50%",border:"1px solid var(--border)",display:"flex",alignItems:"center",justifyContent:"center",color:"var(--muted)",textDecoration:"none",fontSize:"13px",fontWeight:600}}>{label}</a>
             ))}
           </div>
         </div>
-        <a href="#about" style={{position:"absolute",bottom:"2rem",color:"#64748b",animation:"bounce 2s infinite"}}><ChevronDown size={20}/></a>
+        <a href="#about" style={{position:"absolute",bottom:"2rem",color:"var(--muted)",animation:"bounce 2s infinite"}}><ChevronDown size={20}/></a>
       </section>
 
       {/* ABOUT */}
       <section id="about" style={{padding:"6rem 1.5rem",maxWidth:900,margin:"0 auto"}}>
         <FadeIn>
           <p style={{fontSize:"11px",letterSpacing:"0.15em",color:"#6366f1",textTransform:"uppercase",fontWeight:600,marginBottom:"8px"}}>About</p>
-          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"2rem",color:"#f1f5f9"}}>I build things that <span style={{background:"linear-gradient(135deg,#6366f1,#a78bfa)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>actually ship</span></h2>
+          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"2rem",color:"var(--heading)"}}>I build things that <span style={{background:"linear-gradient(135deg,#6366f1,#a78bfa)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>actually ship</span></h2>
         </FadeIn>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:"3rem",alignItems:"center"}}>
           <FadeIn delay={0.1}>
-            <p style={{color:"#64748b",lineHeight:1.8,marginBottom:"1rem",fontSize:"15px"}}>Senior Software Developer with 2+ years building production-grade systems. Currently at <span style={{color:"#e2e8f0"}}>Podo Sphere Technologies</span> in Jaipur, architecting a field sales CRM and a vehicle registration data platform serving real users.</p>
-            <p style={{color:"#64748b",lineHeight:1.8,fontSize:"15px"}}>I've worked across the full stack — React Native apps, Next.js frontends, Node.js APIs, distributed pipelines, and AWS serverless. I care about systems that are fast, reliable, and maintainable.</p>
+            <p style={{color:"var(--muted)",lineHeight:1.8,marginBottom:"1rem",fontSize:"15px"}}>Senior Software Developer with 2+ years building production-grade systems. Currently at <span style={{color:"var(--text)"}}>Podo Sphere Technologies</span> in Jaipur, architecting a field sales CRM and a vehicle registration data platform serving real users.</p>
+            <p style={{color:"var(--muted)",lineHeight:1.8,fontSize:"15px"}}>I've worked across the full stack — React Native apps, Next.js frontends, Node.js APIs, distributed pipelines, and AWS serverless. I care about systems that are fast, reliable, and maintainable.</p>
             <div style={{display:"flex",gap:"2rem",marginTop:"2rem"}}>
               {[["2+","Years exp."],["3","Prod systems"],["1L+","Records processed"]].map(([n,l])=>(
-                <div key={l}><div style={{fontSize:"1.8rem",fontWeight:700,color:"#6366f1"}}>{n}</div><div style={{fontSize:"12px",color:"#64748b"}}>{l}</div></div>
+                <div key={l}><div style={{fontSize:"1.8rem",fontWeight:700,color:"var(--accent)"}}>{n}</div><div style={{fontSize:"12px",color:"var(--muted)"}}>{l}</div></div>
               ))}
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <div style={{...card,padding:"1.5rem",boxShadow:"0 0 40px #6366f122"}}>
-              <p style={{fontFamily:"monospace",fontSize:"13px",color:"#64748b",lineHeight:1.9}}>
+            <div style={{...card,padding:"1.5rem",boxShadow:"0 0 40px var(--glow-shadow)"}}>
+              <p style={{fontFamily:"monospace",fontSize:"13px",color:"var(--muted)",lineHeight:1.9}}>
                 <span style={{color:"#6366f1"}}>const</span> <span style={{color:"#38bdf8"}}>sarthak</span> {" = {\n"}<br/>
                 &nbsp;&nbsp;location: <span style={{color:"#a78bfa"}}>"Jaipur, India"</span>,<br/>
                 &nbsp;&nbsp;role: <span style={{color:"#a78bfa"}}>"Senior SDE"</span>,<br/>
@@ -156,13 +160,13 @@ export default function Home() {
       <section id="skills" style={{padding:"6rem 1.5rem",maxWidth:900,margin:"0 auto"}}>
         <FadeIn>
           <p style={{fontSize:"11px",letterSpacing:"0.15em",color:"#6366f1",textTransform:"uppercase",fontWeight:600,marginBottom:"8px"}}>Skills</p>
-          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"3rem",color:"#f1f5f9"}}>Tech I work with</h2>
+          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"3rem",color:"var(--heading)"}}>Tech I work with</h2>
         </FadeIn>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:"1rem"}}>
           {skills.map((s,i)=>(
             <FadeIn key={s.label} delay={i*0.08}>
               <div style={{...card,padding:"1.25rem"}}>
-                <div style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"1rem",color:"#6366f1"}}>{s.icon}<span style={{fontSize:"13px",fontWeight:600,color:"#e2e8f0"}}>{s.label}</span></div>
+                <div style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"1rem",color:"var(--accent)"}}>{s.icon}<span style={{fontSize:"13px",fontWeight:600,color:"var(--text)"}}>{s.label}</span></div>
                 <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>{s.items.map(item=><span key={item} style={tag}>{item}</span>)}</div>
               </div>
             </FadeIn>
@@ -174,24 +178,24 @@ export default function Home() {
       <section id="experience" style={{padding:"6rem 1.5rem",maxWidth:900,margin:"0 auto"}}>
         <FadeIn>
           <p style={{fontSize:"11px",letterSpacing:"0.15em",color:"#6366f1",textTransform:"uppercase",fontWeight:600,marginBottom:"8px"}}>Experience</p>
-          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"3rem",color:"#f1f5f9"}}>Where I've worked</h2>
+          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"3rem",color:"var(--heading)"}}>Where I've worked</h2>
         </FadeIn>
         <div style={{position:"relative"}}>
-          <div style={{position:"absolute",left:"7px",top:0,bottom:0,width:"1px",background:"#1e1e2e"}}/>
+          <div style={{position:"absolute",left:"7px",top:0,bottom:0,width:"1px",background:"var(--border)"}}/>
           {experience.map((exp,i)=>(
             <FadeIn key={exp.company} delay={i*0.15}>
               <div style={{paddingLeft:"2.5rem",marginBottom:"3rem",position:"relative"}}>
                 <div style={{position:"absolute",left:0,top:"6px",width:15,height:15,borderRadius:"50%",background:exp.color,boxShadow:`0 0 12px ${exp.color}66`}}/>
                 <div style={{display:"flex",flexWrap:"wrap",justifyContent:"space-between",alignItems:"flex-start",marginBottom:"0.5rem",gap:"0.5rem"}}>
                   <div>
-                    <h3 style={{fontSize:"17px",fontWeight:600,color:"#f1f5f9"}}>{exp.role}</h3>
+                    <h3 style={{fontSize:"17px",fontWeight:600,color:"var(--heading)"}}>{exp.role}</h3>
                     <p style={{fontSize:"14px",color:exp.color,fontWeight:500}}>{exp.company} · {exp.location}</p>
                   </div>
-                  <span style={{fontFamily:"monospace",fontSize:"12px",color:"#64748b",background:"#111118",border:"1px solid #1e1e2e",padding:"3px 10px",borderRadius:"20px"}}>{exp.period}</span>
+                  <span style={{fontFamily:"monospace",fontSize:"12px",color:"var(--muted)",background:"var(--surface)",border:"1px solid var(--border)",padding:"3px 10px",borderRadius:"20px"}}>{exp.period}</span>
                 </div>
                 <ul style={{marginTop:"0.75rem",listStyle:"none"}}>
                   {exp.points.map((p,j)=>(
-                    <li key={j} style={{fontSize:"14px",color:"#64748b",lineHeight:1.7,marginBottom:"0.4rem",paddingLeft:"1rem",position:"relative"}}>
+                    <li key={j} style={{fontSize:"14px",color:"var(--muted)",lineHeight:1.7,marginBottom:"0.4rem",paddingLeft:"1rem",position:"relative"}}>
                       <span style={{position:"absolute",left:0,color:exp.color}}>▸</span>{p}
                     </li>
                   ))}
@@ -206,19 +210,19 @@ export default function Home() {
       <section id="projects" style={{padding:"6rem 1.5rem",maxWidth:900,margin:"0 auto"}}>
         <FadeIn>
           <p style={{fontSize:"11px",letterSpacing:"0.15em",color:"#6366f1",textTransform:"uppercase",fontWeight:600,marginBottom:"8px"}}>Projects</p>
-          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"3rem",color:"#f1f5f9"}}>Things I've built</h2>
+          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"3rem",color:"var(--heading)"}}>Things I've built</h2>
         </FadeIn>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:"1rem"}}>
           {projects.map((p,i)=>(
             <FadeIn key={p.name} delay={i*0.08}>
               <div style={{...card,padding:"1.5rem",height:"100%",display:"flex",flexDirection:"column",borderColor:p.highlight?"#6366f133":undefined}}>
                 {p.highlight&&<span style={{fontSize:"10px",color:"#6366f1",fontWeight:600,letterSpacing:"0.1em",marginBottom:"0.5rem"}}>PRODUCTION</span>}
-                <h3 style={{fontSize:"16px",fontWeight:600,color:"#f1f5f9",marginBottom:"0.5rem"}}>{p.name}</h3>
-                <p style={{fontSize:"13px",color:"#64748b",lineHeight:1.6,flex:1,marginBottom:"1rem"}}>{p.desc}</p>
+                <h3 style={{fontSize:"16px",fontWeight:600,color:"var(--heading)",marginBottom:"0.5rem"}}>{p.name}</h3>
+                <p style={{fontSize:"13px",color:"var(--muted)",lineHeight:1.6,flex:1,marginBottom:"1rem"}}>{p.desc}</p>
                 <div style={{display:"flex",flexWrap:"wrap",gap:"5px",marginBottom:"1rem"}}>{p.stack.map(t=><span key={t} style={tag}>{t}</span>)}</div>
                 <div style={{display:"flex",gap:"0.75rem"}}>
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"5px",fontSize:"12px",color:"#64748b",textDecoration:"none"}}><span style={{fontSize:"12px"}}>GH</span>GitHub</a>
-                  {p.live&&<a href={p.live} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"5px",fontSize:"12px",color:"#6366f1",textDecoration:"none"}}><ExternalLink size={14}/>Live</a>}
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"5px",fontSize:"12px",color:"var(--muted)",textDecoration:"none"}}><span style={{fontSize:"12px"}}>GH</span>GitHub</a>
+                  {p.live&&<a href={p.live} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"5px",fontSize:"12px",color:"var(--accent)",textDecoration:"none"}}><ExternalLink size={14}/>Live</a>}
                 </div>
               </div>
             </FadeIn>
@@ -230,20 +234,20 @@ export default function Home() {
       <section id="contact" style={{padding:"6rem 1.5rem",maxWidth:600,margin:"0 auto",textAlign:"center"}}>
         <FadeIn>
           <p style={{fontSize:"11px",letterSpacing:"0.15em",color:"#6366f1",textTransform:"uppercase",fontWeight:600,marginBottom:"8px"}}>Contact</p>
-          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"1rem",color:"#f1f5f9"}}>Let's work together</h2>
-          <p style={{color:"#64748b",fontSize:"15px",lineHeight:1.7,marginBottom:"2.5rem"}}>Open to Senior SDE and Full Stack roles at startups and product companies. Drop me a message and I'll reply within 24 hours.</p>
-          <a href="mailto:sarthakpandey1210@gmail.com" style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"#6366f1",color:"#fff",padding:"12px 28px",borderRadius:"8px",textDecoration:"none",fontSize:"15px",fontWeight:500,marginBottom:"2rem"}}>
+          <h2 style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:700,marginBottom:"1rem",color:"var(--heading)"}}>Let's work together</h2>
+          <p style={{color:"var(--muted)",fontSize:"15px",lineHeight:1.7,marginBottom:"2.5rem"}}>Open to Senior SDE and Full Stack roles at startups and product companies. Drop me a message and I'll reply within 24 hours.</p>
+          <a href="mailto:sarthakpandey1210@gmail.com" style={{display:"inline-flex",alignItems:"center",gap:"8px",background:"var(--accent)",color:"var(--btn-on-accent)",padding:"12px 28px",borderRadius:"8px",textDecoration:"none",fontSize:"15px",fontWeight:500,marginBottom:"2rem"}}>
             <Mail size={16}/>sarthakpandey1210@gmail.com
           </a>
           <div style={{display:"flex",gap:"1rem",justifyContent:"center",marginTop:"1rem"}}>
-            <a href="https://github.com/Sarthakpandey13" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"13px",color:"#64748b",textDecoration:"none"}}><span style={{fontSize:"12px"}}>GH</span>GitHub</a>
-            <a href="https://www.linkedin.com/in/sarthak-pandey-a1721717a/" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"13px",color:"#64748b",textDecoration:"none"}}><span style={{fontSize:"12px"}}>in</span>LinkedIn</a>
-            <a href="https://digital-dekho.in" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"13px",color:"#64748b",textDecoration:"none"}}><ExternalLink size={15}/>digital-dekho.in</a>
+            <a href="https://github.com/Sarthakpandey13" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"13px",color:"var(--muted)",textDecoration:"none"}}><span style={{fontSize:"12px"}}>GH</span>GitHub</a>
+            <a href="https://www.linkedin.com/in/sarthak-pandey-a1721717a/" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"13px",color:"var(--muted)",textDecoration:"none"}}><span style={{fontSize:"12px"}}>in</span>LinkedIn</a>
+            <a href="https://digital-dekho.in" target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"13px",color:"var(--muted)",textDecoration:"none"}}><ExternalLink size={15}/>digital-dekho.in</a>
           </div>
         </FadeIn>
       </section>
 
-      <footer style={{textAlign:"center",padding:"2rem",borderTop:"1px solid #1e1e2e",color:"#64748b",fontSize:"12px"}}>
+      <footer style={{textAlign:"center",padding:"2rem",borderTop:"1px solid var(--border)",color:"var(--muted)",fontSize:"12px"}}>
         <span style={{fontFamily:"monospace"}}>Built by Sarthak Pandey · Next.js + Tailwind · {new Date().getFullYear()}</span>
       </footer>
 
@@ -251,7 +255,7 @@ export default function Home() {
         @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
         @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
         @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0} }
-        @media(max-width:640px){ nav div{display:none} }
+        @media(max-width:640px){ .nav-links{display:none} }
       `}</style>
     </main>
   );
