@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import "@sarthak/ui/styles.css";
 import "./globals.css";
-import { ThemeProvider } from "./components/ThemeProvider";
+import { ThemeProvider } from "./providers";
 
 export const metadata: Metadata = {
   title: "Sarthak Pandey — Senior Software Developer",

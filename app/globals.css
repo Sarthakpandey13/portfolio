@@ -1,45 +1,9 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="dark"] {
-  --bg: #0a0a0f;
-  --surface: #111118;
-  --border: #1e1e2e;
-  --accent: #6366f1;
-  --accent2: #a78bfa;
-  --text: #e2e8f0;
-  --heading: #f1f5f9;
-  --muted: #64748b;
-  --nav-bg: rgba(10, 10, 15, 0.92);
-  --glow-primary: #6366f115;
-  --glow-secondary: #38bdf815;
-  --tag-bg: #6366f115;
-  --tag-border: #6366f133;
-  --tag-color: #a78bfa;
-  --glow-shadow: #6366f122;
-  --cursor-color: #818cf8;
-  --btn-on-accent: #ffffff;
-}
-
-[data-theme="light"] {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --accent: #6366f1;
-  --accent2: #7c3aed;
-  --text: #334155;
-  --heading: #0f172a;
-  --muted: #64748b;
-  --nav-bg: rgba(248, 250, 252, 0.92);
-  --glow-primary: #6366f120;
-  --glow-secondary: #38bdf820;
-  --tag-bg: #6366f112;
-  --tag-border: #6366f140;
-  --tag-color: #6366f1;
-  --glow-shadow: #6366f118;
-  --cursor-color: #6366f1;
-  --btn-on-accent: #ffffff;
-}
+/* Design tokens and base components (.card, .button, .tag, badges, .stat-card,
+   .section-number/.section-label, .gradient-text, theme variables) now live in
+   the @sarthak/ui design system. They are imported before this file in
+   app/layout.tsx. This file keeps only portfolio-specific layout and sections. */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -59,44 +23,305 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 
-.gradient-text {
-  background: linear-gradient(135deg, #6366f1, #a78bfa, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 1.5rem;
+  max-width: 620px;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: border-color 0.3s, transform 0.3s, background 0.3s;
-}
-
-.card:hover {
-  border-color: #6366f144;
-  transform: translateY(-2px);
-}
-
-.tag {
+.hero-proof span {
   background: var(--tag-bg);
   border: 1px solid var(--tag-border);
   color: var(--tag-color);
   font-size: 11px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 20px;
   font-family: monospace;
 }
 
-.section-label {
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  color: #6366f1;
-  text-transform: uppercase;
-  font-weight: 600;
-  margin-bottom: 8px;
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
 }
 
-.glow {
-  box-shadow: 0 0 40px var(--glow-shadow);
+.projects-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.featured-projects {
+  margin-bottom: 3rem;
+}
+
+.project-group-label {
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 12px;
+  margin-bottom: 1rem;
+}
+
+.skill-card,
+.project-card {
+  height: 100%;
+}
+
+.skill-card-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 760px) {
+  .skill-card-wide {
+    grid-column: span 1;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* ── Animations ── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+
+/* ── Hero Enhancements ── */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--hero-grid-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.hero-orb-primary {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: var(--glow-primary);
+  border-radius: 50%;
+  filter: blur(60px);
+  top: 20%;
+  left: 15%;
+  animation: float-slow 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-orb-secondary {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: var(--glow-secondary);
+  border-radius: 50%;
+  filter: blur(60px);
+  bottom: 20%;
+  right: 15%;
+  animation: float-slow 11s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+.hero-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px #6366f133;
+}
+
+/* ── Stat grid layout (the StatCard itself lives in @sarthak/ui) ── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* ── Section utilities ── */
+.section-divider {
+  height: 1px;
+  background: var(--divider-gradient);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Experience ── */
+.exp-company-initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.exp-achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: var(--surface-elevated);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.exp-achievement-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+/* ── Project Card Upgrades ── */
+.project-banner {
+  height: 5px;
+  border-radius: 12px 12px 0 0;
+  margin: -1.5rem -1.5rem 1.25rem -1.5rem;
+}
+
+.project-banner-production {
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+}
+
+.project-banner-featured {
+  background: linear-gradient(90deg, #38bdf8, #6366f1);
+}
+
+.project-banner-private {
+  background: linear-gradient(90deg, #334155, #475569);
+}
+
+.project-oneliner {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+  border-left: 2px solid var(--accent);
+  padding-left: 0.6rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ── Contact CTA Card ── */
+.contact-cta-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.contact-cta-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 160px;
+  background: var(--glow-primary);
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.contact-link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.contact-link-row:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-links-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+/* ── Nav links ── */
+.nav-links a:hover {
+  color: var(--text);
+  transition: color 0.15s;
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none !important; }
+}
+
+/* ── Skill card hover accent ── */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: 12px 12px 0 0;
+}
+
+.skill-card:hover::after {
+  opacity: 1;
+}
+
+/* ── Light mode stronger orbs ── */
+[data-theme="light"] .hero-orb-primary {
+  background: radial-gradient(circle, #6366f128 0%, transparent 70%);
+  width: 400px;
+  height: 400px;
+}
+
+[data-theme="light"] .hero-orb-secondary {
+  background: radial-gradient(circle, #38bdf828 0%, transparent 70%);
+  width: 350px;
+  height: 350px;
+}
+
+/* ── Mobile additions ── */
+@media (max-width: 640px) {
+  .hero-avatar { width: 64px; height: 64px; font-size: 22px; }
+  .contact-cta-card { padding: 2rem 1.25rem; }
+  .stat-number { font-size: 1.5rem; }
 }

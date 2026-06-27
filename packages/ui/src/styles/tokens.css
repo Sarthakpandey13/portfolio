@@ -1,0 +1,63 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens — the single source of truth for color/theme.
+   Themed via [data-theme="dark"|"light"] on a root element.
+   ───────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface-elevated: #16161f;
+  --border: #1e1e2e;
+  --accent: #6366f1;
+  --accent2: #a78bfa;
+  --text: #e2e8f0;
+  --heading: #f1f5f9;
+  --muted: #64748b;
+  --nav-bg: rgba(10, 10, 15, 0.92);
+  --glow-primary: #6366f115;
+  --glow-secondary: #38bdf815;
+  --tag-bg: #6366f115;
+  --tag-border: #6366f133;
+  --tag-color: #a78bfa;
+  --glow-shadow: #6366f122;
+  --cursor-color: #818cf8;
+  --btn-on-accent: #ffffff;
+  --badge-live-bg: #052e16;
+  --badge-live-text: #4ade80;
+  --badge-live-border: #166534;
+  --hero-grid-color: #6366f108;
+  --divider-gradient: linear-gradient(90deg, transparent, #6366f133, transparent);
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border: #e2e8f0;
+  --accent: #6366f1;
+  --accent2: #7c3aed;
+  --text: #334155;
+  --heading: #0f172a;
+  --muted: #64748b;
+  --nav-bg: rgba(248, 250, 252, 0.92);
+  --glow-primary: #6366f120;
+  --glow-secondary: #38bdf820;
+  --tag-bg: #6366f112;
+  --tag-border: #6366f140;
+  --tag-color: #6366f1;
+  --glow-shadow: #6366f118;
+  --cursor-color: #6366f1;
+  --btn-on-accent: #ffffff;
+  --badge-live-bg: #f0fdf4;
+  --badge-live-text: #15803d;
+  --badge-live-border: #bbf7d0;
+  --hero-grid-color: #6366f10a;
+  --divider-gradient: linear-gradient(90deg, transparent, #6366f126, transparent);
+}
+
+/* ── Shared keyframes used by components ── */
+@keyframes ds-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
