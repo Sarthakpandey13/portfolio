@@ -4,12 +4,12 @@ import "./globals.css";
 import { ThemeProvider } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Sarthak Pandey — Senior Software Developer",
-  description: "Senior Software Developer specializing in Node.js, React, AWS. Building production systems at Podo Sphere Technologies, Jaipur.",
-  keywords: ["Sarthak Pandey", "Software Developer", "Node.js", "React", "AWS", "Jaipur", "Full Stack"],
+  title: "Sarthak Pandey — Software Engineer",
+  description: "Software Engineer in Mumbai focused on Node.js, Next.js and the cloud — designing, building and shipping scalable APIs and clean interfaces end to end.",
+  keywords: ["Sarthak Pandey", "Software Engineer", "Node.js", "Next.js", "AWS", "Mumbai", "Backend", "Full Stack"],
   openGraph: {
-    title: "Sarthak Pandey — Senior Software Developer",
-    description: "Node.js · React · AWS · Building real production systems.",
+    title: "Sarthak Pandey — Software Engineer",
+    description: "Node.js · Next.js · Cloud — scalable backends and clean, reliable software.",
     type: "website",
   },
 };
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Sora:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
